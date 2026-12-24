@@ -1,5 +1,3 @@
-import React from 'react';
-
 const About = () => {
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-[#F0EEE6] overflow-hidden">

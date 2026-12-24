@@ -1,0 +1,554 @@
+/* Section 04. In normal flow the words, mark and copy are all readable. */
+:where(.singulariti-home) #aura {
+  --aura-art: url(../../assets/aura-glass-dark.svg);
+  --gutter: 4.6vw;
+  --paper: #0d0d0d;
+  --mark-size: min(50vw, 83svh);
+  --mark-x: 72%;
+  --mark-y: 48%;
+  color: var(--ink);
+  outline: none;
+}
+.singulariti-home[data-theme="light"] #aura {
+  --aura-art: url(../../assets/aura-glass-light.svg);
+  --explore-ink: #111;
+  --paper: #f5f5f5;
+}
+:where(.singulariti-home) .aura-stage {
+  isolation: isolate;
+  position: relative;
+  overflow: clip;
+  padding-bottom: 92px;
+}
+:where(.singulariti-home) #aura-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.52;
+}
+:where(.singulariti-home) .aura-lead {
+  text-align: center;
+  font:
+    450 clamp(38px, 4.55vw, 98px)/1.055 "Home DM Sans",
+    sans-serif;
+  letter-spacing: -0.048em;
+  padding: 12svh var(--gutter) 9svh;
+}
+:where(.singulariti-home) .aura-lead p {
+  margin: 0;
+  text-wrap: balance;
+}
+:where(.singulariti-home) .aura-lead p + p {
+  font-size: 1.46em;
+  margin-top: 0.4em;
+  letter-spacing: -0.059em;
+}
+:where(.singulariti-home) .aura-product {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+}
+:where(.singulariti-home) .aura-copy {
+  position: relative;
+  isolation: isolate;
+  padding-left: var(--gutter);
+}
+:where(.singulariti-home) .aura-copy::before {
+  content: "";
+  position: absolute;
+  inset: -38% -15%;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at 37% 50%,
+    var(--paper) 20%,
+    transparent 72%
+  );
+}
+:where(.singulariti-home) .aura-copy h2 {
+  font:
+    450 clamp(64px, min(8.4vw, 16svh), 168px)/0.99 "Home DM Sans",
+    sans-serif;
+  letter-spacing: -0.069em;
+  margin: 0 0 0.21em -0.045em;
+}
+:where(.singulariti-home) .aura-copy p {
+  font:
+    400 clamp(17px, 1.44vw, 26px)/1.45 "Space Grotesk",
+    sans-serif;
+  letter-spacing: -0.023em;
+  color: var(--faint);
+  margin: 0;
+  max-width: 37ch;
+  text-wrap: pretty;
+}
+:where(.singulariti-home) .product-explore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: fit-content;
+  margin-top: clamp(20px, 3.4svh, 40px);
+  padding: 0 22px;
+  height: auto;
+  min-height: clamp(40px, 2.9vw, 50px);
+  background: transparent;
+  color: var(--explore-ink, #fff);
+  border: 1px solid var(--explore-ink, #fff);
+  border-radius: 4px;
+  text-decoration: none;
+  font:
+    500 clamp(15px, 1.1vw, 19px)/1.4 "Space Grotesk",
+    sans-serif;
+  letter-spacing: -0.02em;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+:where(.singulariti-home) .product-explore svg {
+  width: 1.16em;
+  height: 1.16em;
+}
+:where(.singulariti-home) .explore-label {
+  position: relative;
+  overflow: hidden;
+}
+:where(.singulariti-home) .explore-label span {
+  display: block;
+}
+:where(.singulariti-home) .explore-label span + span {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+}
+:where(.singulariti-home) .product-explore:is(:hover, :focus-visible) {
+  background: #fff;
+  color: #111;
+  transform: none;
+  outline-color: var(--explore-ink, #fff);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(.singulariti-home) .product-explore svg {
+    transition: transform 0.35s ease;
+  }
+  :where(.singulariti-home) .product-explore:is(:hover, :focus-visible) svg {
+    transform: translateX(3px);
+  }
+  :where(.singulariti-home)
+    .product-explore:is(:hover, :focus-visible)
+    .explore-label
+    span {
+    animation: explore-roll 0.46s cubic-bezier(0.22, 0.75, 0.25, 1) both;
+  }
+  @keyframes explore-roll {
+    to {
+      transform: translateY(-100%);
+    }
+  }
+}
+:where(.singulariti-home) .aura-mark {
+  position: relative;
+  width: var(--mark-size);
+  aspect-ratio: 1;
+  justify-self: center;
+  background: var(--aura-art) center/contain no-repeat;
+  pointer-events: none;
+}
+:where(.singulariti-home) .aura-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background: radial-gradient(
+    circle at 61.4% 53.7%,
+    #fff 0 2%,
+    #ffe6f3ed 4%,
+    #ff95d383 8%,
+    transparent 18%
+  );
+}
+/* Keep the two statements on the same baseline while the mark rises. */
+:where(.singulariti-home) #aura.aura-pinned {
+  height: calc(100dvh + 300svh);
+}
+:where(.singulariti-home) .aura-pinned .aura-stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  padding: 0;
+}
+:where(.singulariti-home) .aura-pinned .aura-lead {
+  padding: 0;
+}
+:where(.singulariti-home) .aura-pinned .aura-lead p {
+  position: absolute;
+  inset: 48% var(--gutter) auto;
+  translate: 0 -50%;
+  margin: 0;
+}
+:where(.singulariti-home) .aura-pinned .aura-product {
+  display: contents;
+}
+:where(.singulariti-home) .aura-pinned .aura-copy {
+  position: absolute;
+  top: 48%;
+  left: 0;
+  width: 45%;
+  translate: 0 -50%;
+}
+:where(.singulariti-home) .aura-pinned .aura-mark {
+  position: absolute;
+  left: var(--mark-x);
+  top: var(--mark-y);
+  translate: -50% -50%;
+}
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  :where(.singulariti-home) #aura {
+    --mark-size: min(94vw, 53svh);
+    --mark-x: 55%;
+    --mark-y: 27%;
+    --gutter: 6vw;
+  }
+  :where(.singulariti-home) .aura-lead {
+    font-size: clamp(28px, 8.25vw, 58px);
+    line-height: 1.09;
+  }
+  :where(.singulariti-home) .aura-lead p + p {
+    font-size: 1.54em;
+  }
+  :where(.singulariti-home) .aura-product {
+    grid-template-columns: 100%;
+    gap: 24px;
+  }
+  :where(.singulariti-home) .aura-mark {
+    grid-row: 1;
+  }
+  :where(.singulariti-home) .aura-copy {
+    padding-inline: var(--gutter);
+  }
+  :where(.singulariti-home) .aura-pinned .aura-copy {
+    top: 69%;
+    width: 100%;
+  }
+  :where(.singulariti-home) .aura-copy h2 {
+    font-size: clamp(48px, 14vw, 94px);
+    margin-block: 0 0.23em;
+  }
+  :where(.singulariti-home) .aura-copy p {
+    font-size: clamp(17px, 2.1svh, 23px);
+    line-height: 1.45;
+  }
+  :where(.singulariti-home) .product-explore {
+    margin-top: 20px;
+    padding-inline: 20px;
+  }
+  :where(.singulariti-home) #aura-field {
+    opacity: 0.4;
+  }
+}
+@media (max-height: 600px) and (orientation: portrait) {
+  :where(.singulariti-home) #aura {
+    --mark-size: min(83vw, 43svh);
+    --mark-y: 23%;
+  }
+  :where(.singulariti-home) .aura-pinned .aura-copy {
+    top: 63%;
+  }
+}
+@media (orientation: landscape) and (max-height: 519px) {
+  :where(.singulariti-home) .aura-lead {
+    font-size: clamp(26px, 4.5vw, 42px);
+  }
+  :where(.singulariti-home) .aura-product {
+    grid-template-columns: 52% 48%;
+    gap: 0;
+  }
+  :where(.singulariti-home) .aura-mark {
+    grid-area: 1/2;
+    width: min(46vw, 77svh);
+  }
+  :where(.singulariti-home) .aura-copy {
+    padding-right: 0;
+  }
+  :where(.singulariti-home) .aura-copy h2 {
+    font-size: 54px;
+  }
+}
+:where(.singulariti-home) #crux {
+  --gutter: 4.6vw;
+  --horizon: 50%;
+  --foot: max(22px, env(safe-area-inset-bottom));
+  outline: none;
+}
+:where(.singulariti-home) .crux-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+:where(.singulariti-home) .crux-intro {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 65svh;
+  padding: 60px var(--gutter);
+  text-align: center;
+}
+:where(.singulariti-home) #crux-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.52;
+  pointer-events: none;
+  z-index: -1;
+}
+:where(.singulariti-home) .crux-intro p {
+  margin: 0;
+  font:
+    450 clamp(40px, 6.08vw, 128px)/1.04 "Home DM Sans",
+    sans-serif;
+  letter-spacing: -0.049em;
+  text-wrap: balance;
+}
+:where(.singulariti-home) .crux-art {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  flex-direction: column;
+  background: #000;
+  color: #fafafa;
+  text-align: left;
+  padding: calc(56svh + 24px) var(--gutter) max(12svh, calc(var(--foot) + 64px));
+}
+/* The bright point sits 52% down the artwork. Anchor it across aspect ratios. */
+:where(.singulariti-home) .crux-art img {
+  position: absolute;
+  z-index: -2;
+  top: var(--horizon);
+  left: 0;
+  translate: 0 -52%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 52%;
+  filter: contrast(1.04);
+}
+:where(.singulariti-home) .crux-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    transparent var(--horizon),
+    #000b calc(var(--horizon) + 20%),
+    #000 98%
+  );
+}
+:where(.singulariti-home) .crux-status,
+:where(.singulariti-home) #crux-name {
+  align-self: center;
+  text-align: center;
+}
+:where(.singulariti-home) .crux-status {
+  position: absolute;
+  top: max(5.5svh, calc(var(--nav-height) + 16px + env(safe-area-inset-top)));
+  margin: 0;
+  font:
+    500 clamp(15px, 1.15vw, 20px)/1.3 "Space Grotesk",
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+:where(.singulariti-home) #crux-name {
+  position: absolute;
+  top: calc(var(--horizon) - 10%);
+  translate: 0 -50%;
+  font:
+    250 clamp(36px, min(5.3vw, 9svh), 132px)/1 "Home DM Sans",
+    sans-serif;
+  letter-spacing: 0.55em;
+  padding-left: 0.55em;
+}
+:where(.singulariti-home) .crux-details h3 {
+  margin: 0 0 clamp(14px, 2svh, 28px);
+  font:
+    450 clamp(36px, min(4.3vw, 7.6svh), 92px)/1.05 "Home DM Sans",
+    sans-serif;
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+}
+:where(.singulariti-home) .crux-details p {
+  margin: 0;
+  max-width: min(41vw, 45ch);
+  color: #bcbcbc;
+  text-wrap: pretty;
+  font:
+    400 clamp(17px, 1.44vw, 26px)/1.45 "Space Grotesk",
+    sans-serif;
+  letter-spacing: -0.023em;
+}
+:where(.singulariti-home) #crux-overview {
+  background: #0d0d0d;
+  color: #fafafa;
+  border: 1px solid #fff3;
+  border-radius: 20px;
+  width: min(540px, 92vw);
+  max-height: 90dvh;
+  padding: clamp(22px, 5vw, 46px);
+  text-align: center;
+  overscroll-behavior: contain;
+}
+:where(.singulariti-home) #crux-overview::backdrop {
+  background: #000b;
+  backdrop-filter: blur(9px);
+}
+html:has(#crux-overview[open]) {
+  overflow: hidden;
+}
+:where(.singulariti-home) #crux-overview form {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+:where(.singulariti-home) #crux-overview button:focus-visible {
+  outline-color: white;
+  outline-offset: 0;
+}
+:where(.singulariti-home) #crux-overview h3 {
+  margin: 20px 0 12px;
+  font:
+    450 clamp(25px, 5vw, 40px)/1.1 "Home DM Sans",
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+:where(.singulariti-home) #crux-overview p {
+  margin: 0 auto;
+  max-width: 36ch;
+  font:
+    400 16px/1.45 "Space Grotesk",
+    sans-serif;
+  text-wrap: balance;
+  color: #bcbcbc;
+}
+:where(.singulariti-home) .crux-map {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  margin-top: 36px;
+}
+:where(.singulariti-home) .crux-map strong {
+  grid-column: 1/-1;
+  padding: 14px 22px 14px calc(22px + 0.4em);
+  font:
+    350 20px/1 "Home DM Sans",
+    sans-serif;
+  letter-spacing: 0.4em;
+  border: 1px solid #fc946660;
+  border-radius: 8px;
+  box-shadow: 0 6px 32px -12px #fc854366;
+}
+:where(.singulariti-home) .crux-branches {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 60px;
+  color: #ecae7c;
+  stroke-width: 1;
+}
+:where(.singulariti-home) .crux-branches path {
+  vector-effect: non-scaling-stroke;
+}
+:where(.singulariti-home) .crux-map span {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  padding-top: 12px;
+  font:
+    500 14px "Space Grotesk",
+    sans-serif;
+}
+:where(.singulariti-home) .crux-pinned {
+  height: calc(100dvh + 240svh);
+}
+:where(.singulariti-home) .crux-pinned .crux-stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+}
+:where(.singulariti-home) .crux-pinned :is(.crux-intro, .crux-art) {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+:where(.singulariti-home) .crux-pinned .crux-art {
+  padding-top: 0;
+  transform-origin: center top;
+}
+.singulariti-home[data-theme="light"] .crux-pinned .crux-stage {
+  background: var(--bg);
+}
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  :where(.singulariti-home) #crux {
+    --gutter: 6vw;
+    --horizon: 42%;
+  }
+  :where(.singulariti-home) .crux-intro p {
+    font-size: clamp(38px, 10.6vw, 85px);
+  }
+  :where(.singulariti-home) #crux-name {
+    font-size: clamp(36px, 10vw, 72px);
+  }
+  :where(.singulariti-home) .crux-details h3 {
+    font-size: clamp(30px, 8.5vw, 60px);
+  }
+  :where(.singulariti-home) .crux-details p {
+    font-size: clamp(16px, 2.1svh, 22px);
+    max-width: 48ch;
+  }
+  :where(.singulariti-home) .crux-art {
+    padding-top: 50svh;
+  }
+}
+@media (max-height: 740px) {
+  :where(.singulariti-home) #crux {
+    --horizon: 41%;
+    --foot: max(12px, env(safe-area-inset-bottom));
+  }
+  :where(.singulariti-home) .crux-details h3 {
+    font-size: clamp(27px, min(7.9vw, 6.8svh), 50px);
+    margin-bottom: 12px;
+  }
+  :where(.singulariti-home) .crux-details p {
+    font-size: 16px;
+    line-height: 1.4;
+    max-width: 52ch;
+  }
+  :where(.singulariti-home) .crux-art {
+    padding-block: 50svh calc(var(--foot) + 58px);
+  }
+}
+@media (max-height: 620px) and (orientation: portrait) {
+  :where(.singulariti-home) #crux {
+    --horizon: 36%;
+  }
+  :where(.singulariti-home) .crux-art {
+    padding-top: 42svh;
+  }
+}
+@media (max-height: 519px) and (orientation: landscape) {
+  :where(.singulariti-home) #crux {
+    --horizon: 36%;
+  }
+  :where(.singulariti-home) .crux-art {
+    padding-top: 220px;
+  }
+  :where(.singulariti-home) .crux-details p {
+    max-width: 70ch;
+  }
+}

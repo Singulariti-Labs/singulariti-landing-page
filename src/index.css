@@ -1,9 +1,24 @@
 @import "./App.css";
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Home DM Sans";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(./assets/fonts/dm-sans.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(./assets/fonts/space-grotesk.woff2) format("woff2");
+}
+
 /* ---------- Base font & rendering ---------- */
 @layer base {
   :root {
+    --nav-height: 3.5rem;
     --bg-primary: #F0EEE6;
     --text-primary: #141413;
     --accent-primary: #141413;
@@ -39,21 +54,118 @@
 */
 
 @layer components {
-  .nav-glass {
-    background-color: rgb(240 238 230 / 68%);
-    border-bottom: 1px solid rgb(255 255 255 / 55%);
-    box-shadow: 0 10px 30px rgb(20 20 19 / 6%);
-    -webkit-backdrop-filter: saturate(140%) blur(18px);
-    backdrop-filter: saturate(140%) blur(18px);
+  .home-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.38em;
+    font: 600 clamp(23px, 1.78vw, 32px)/1.15 "Home DM Sans", sans-serif;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
   }
 
+  .home-brand .mark {
+    width: 2.02em;
+    height: 1.2em;
+    background: currentColor;
+    mask:
+      linear-gradient(#fff 0 0),
+      url(./assets/mark-light.png) 50% 50.8% / 174% auto no-repeat;
+    mask-mode: alpha, luminance;
+    mask-composite: exclude;
+  }
+
+  .nav-glass:is([data-theme="dark"], [data-dark-panel]) .mark {
+    mask: url(./assets/mark-dark.png) 53% 50.5% / 192% auto no-repeat;
+    mask-mode: luminance;
+  }
+
+  @media (max-width: 870px) {
+    .home-brand {
+      font-size: 21px;
+      gap: 0.31em;
+    }
+  }
+
+  @media (max-width: 365px) {
+    .home-brand {
+      font-size: 19px;
+    }
+  }
+
+  @media (max-height: 530px) and (orientation: landscape) {
+    .home-brand {
+      font-size: 20px;
+    }
+  }
+
+  .nav-glass {
+    --nav-ink: #141413;
+    --nav-contrast: #f0eee6;
+    color: var(--nav-ink);
+  }
+
+  /* Keep the foreground legible as the hero and black Crux panel pass underneath. */
+  .nav-glass:is([data-theme="dark"], [data-dark-panel]) {
+    --nav-ink: #fafafa;
+    --nav-contrast: #141413;
+  }
+
+  .nav-glass::before,
   .nav-glass-menu {
-    background-color: rgb(240 238 230 / 82%);
-    border: 1px solid rgb(255 255 255 / 50%);
-    border-top: 0;
-    box-shadow: 0 18px 36px rgb(20 20 19 / 12%);
-    -webkit-backdrop-filter: saturate(150%) blur(22px);
-    backdrop-filter: saturate(150%) blur(22px);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .nav-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .nav-link,
+  .nav-icon,
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s, background-color 0.2s;
+  }
+
+  .nav-link {
+    min-height: 44px;
+    font-size: 15px;
+    opacity: 0.8;
+  }
+
+  .nav-link:is(:hover, :focus-visible, [aria-current]) {
+    opacity: 1;
+  }
+
+  .nav-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+
+  .nav-icon:hover {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  .nav-cta {
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-size: 14px;
+    white-space: nowrap;
+    background-color: var(--nav-ink);
+    color: var(--nav-contrast);
+  }
+
+  .nav-cta:hover {
+    opacity: 0.8;
   }
 
   .problem-title-highlight {

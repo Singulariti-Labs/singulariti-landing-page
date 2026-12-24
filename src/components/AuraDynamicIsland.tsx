@@ -278,7 +278,7 @@ const AuraDynamicIsland: React.FC<AuraDynamicIslandProps> = ({
                           ? "aura-dynamic-island__wave-bar--static"
                           : "aura-dynamic-island__wave-bar--animated"
                       }`}
-                      style={barMotion.style}
+                      style={barMotion.style as IslandAnimationStyle}
                     />
                   );
                 })}

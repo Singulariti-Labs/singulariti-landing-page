@@ -1,0 +1,588 @@
+:where(.singulariti-home) .diagram {
+  font: 450 clamp(13px, 3.95cqw, 19px)/1.25 var(--text);
+  letter-spacing: -0.025em;
+  display: grid;
+  align-items: center;
+  min-height: 10.5em;
+  margin: 6cqw 0;
+  color: var(--ink);
+}
+:where(.singulariti-home) :where(.diagram) button {
+  display: block;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  gap: 0;
+  cursor: pointer;
+  appearance: none;
+  transition: none;
+  text-align: center;
+}
+:where(.singulariti-home) .diagram button:is(:hover, :active) {
+  transform: none;
+}
+:where(.singulariti-home) .diagram button:focus-visible,
+:where(.singulariti-home) .diagram .capacity:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+:where(.singulariti-home) .diagram .beyond button:is(:hover, :focus-visible),
+:where(.singulariti-home)
+  .diagram
+  .stack:is(:hover, :focus-visible)
+  span:nth-child(2) {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+:where(.singulariti-home) .diagram .node:is(:hover, :focus-visible),
+:where(.singulariti-home)
+  .diagram
+  .stack:is(:hover, :focus-visible)
+  span:first-child {
+  background: color-mix(in srgb, var(--accent) 22%, var(--paper));
+}
+:where(.singulariti-home) .diagram .loop:is(:hover, :focus-visible) i {
+  background: var(--accent);
+}
+:where(.singulariti-home) .diagram .loop:is(:hover, :focus-visible) i:after {
+  border-color: var(--accent);
+}
+:where(.singulariti-home) :where(.diagram) .scope {
+  display: flex;
+  align-items: center;
+}
+:where(.singulariti-home) :where(.diagram) .scope,
+:where(.singulariti-home) :where(.diagram) .devices,
+:where(.singulariti-home) :where(.diagram) .routes {
+  width: 96%;
+}
+:where(.singulariti-home) :where(.diagram) .node {
+  background: var(--tint);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.48em 0.84em;
+  position: relative;
+}
+:where(.singulariti-home) :where(.diagram) .blocked {
+  --stem: min(6cqw, 26px);
+  position: relative;
+  flex: 1;
+  height: 5.8em;
+  margin-left: var(--stem);
+  border: 1px solid var(--accent);
+  border-right: none;
+}
+:where(.singulariti-home) :where(.diagram) .blocked:before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: calc(var(--stem) + 1px);
+  border-top: 1px solid var(--accent);
+}
+:where(.singulariti-home) :where(.diagram) .blocked span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  color: var(--accent);
+  white-space: nowrap;
+  font: 450 max(13px, 0.86em)/1.4 var(--mono);
+  letter-spacing: -0.04em;
+}
+:where(.singulariti-home) :where(.diagram) .cut {
+  position: absolute;
+  width: 1.4em;
+  height: 1.25em;
+  left: 50%;
+  top: 0;
+  translate: -50% -50%;
+  background: var(--paper);
+  color: var(--accent);
+}
+:where(.singulariti-home) :where(.diagram) .cut:before,
+:where(.singulariti-home) :where(.diagram) .cut:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.78em;
+  border-top: 1.5px solid;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+:where(.singulariti-home) :where(.diagram) .cut:after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+:where(.singulariti-home) :where(.diagram) .blocked .cut:nth-child(3) {
+  top: 100%;
+}
+:where(.singulariti-home) :where(.diagram) .signal {
+  position: absolute;
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+  translate: -50% -50%;
+}
+:where(.singulariti-home) :where(.diagram) .beyond {
+  display: grid;
+  gap: 3.4em;
+  color: var(--muted);
+}
+:where(.singulariti-home) :where(.diagram) .beyond button {
+  border: 1px dashed var(--faint);
+  padding: 0.33em 0.65em;
+  text-align: center;
+  height: 2.4em;
+  line-height: 1.6em;
+}
+:where(.singulariti-home) :where(.diagram) .routes {
+  display: grid;
+  gap: 1.6em;
+}
+:where(.singulariti-home) :where(.diagram) .window-label {
+  font: 450 max(13px, 0.86em)/1.4 var(--mono);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.45em;
+  color: var(--muted);
+}
+:where(.singulariti-home) :where(.diagram) .capacity {
+  --tools: 10.3em;
+  --space: 6.1em;
+  --travel: calc(100% - var(--tools) - var(--space));
+  display: flex;
+  position: relative;
+  font-size: max(13px, 0.91em);
+  line-height: 1.9;
+  text-align: center;
+  border: 1px solid var(--faint);
+  color: var(--muted);
+  white-space: nowrap;
+  user-select: none;
+}
+:where(.singulariti-home) :where(.diagram) .capacity span {
+  flex: 1;
+}
+:where(.singulariti-home) :where(.diagram) .capacity span:first-child {
+  flex: none;
+  position: relative;
+  width: calc(var(--tools) + var(--travel) * var(--load, 0.85));
+  color: var(--accent);
+  background: var(--tint);
+  outline: 1px solid var(--accent);
+}
+:where(.singulariti-home) :where(.diagram) .capacity span:first-child:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  translate: 50% -50%;
+  width: 11px;
+  height: 1.2em;
+  border-radius: 3px;
+  background: linear-gradient(
+      90deg,
+      transparent 3px,
+      var(--paper) 3px 4px,
+      transparent 4px 7px,
+      var(--paper) 7px 8px,
+      transparent 8px
+    )
+    center/100% 50% no-repeat var(--accent);
+}
+/* Match the thumb's travel to the divider while reserving space for both labels. */
+:where(.singulariti-home) :where(.diagram) .capacity input {
+  margin: 0;
+  font: inherit;
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  left: calc(var(--tools) - 12px);
+  width: calc(var(--travel) + 24px);
+  height: 44px;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  appearance: none;
+}
+:where(.singulariti-home)
+  :where(.diagram)
+  .capacity
+  input::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 44px;
+}
+:where(.singulariti-home) :where(.diagram) .capacity input::-moz-range-thumb {
+  width: 24px;
+  height: 44px;
+  border: none;
+}
+/* The return bends sit under the centers of Screenshot and Click at every text size. */
+:where(.singulariti-home) :where(.diagram) .loop {
+  --return-stroke: 1px;
+  display: grid;
+  grid-template-columns: max-content 1fr max-content 1fr max-content;
+  grid-template-rows: auto 1.55em;
+  place-items: center stretch;
+  row-gap: 0.5em;
+  padding-bottom: 0.61em;
+  width: 100%;
+}
+:where(.singulariti-home) :where(.diagram) .loop i {
+  height: 1px;
+  background: var(--faint);
+  position: relative;
+  margin: 0 0.65em;
+}
+:where(.singulariti-home) :where(.diagram) .loop i:after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  right: 0;
+  top: -2.5px;
+  border: solid var(--faint);
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+/* Use the same border across all three sections so they snap to one pixel row. */
+:where(.singulariti-home) :where(.diagram) .loop:before,
+:where(.singulariti-home) :where(.diagram) .loop:after,
+:where(.singulariti-home) :where(.diagram) .return {
+  align-self: stretch;
+  border-bottom: var(--return-stroke) solid var(--accent);
+}
+:where(.singulariti-home) :where(.diagram) .loop:before,
+:where(.singulariti-home) :where(.diagram) .loop:after {
+  content: "";
+  grid-row: 2;
+  width: 50%;
+}
+:where(.singulariti-home) :where(.diagram) .loop:before {
+  grid-column: 1;
+  justify-self: end;
+  border-left: var(--return-stroke) solid var(--accent);
+  border-bottom-left-radius: 0.55em;
+}
+:where(.singulariti-home) :where(.diagram) .loop:after {
+  grid-column: 5;
+  justify-self: start;
+  border-right: var(--return-stroke) solid var(--accent);
+  border-bottom-right-radius: 0.55em;
+}
+:where(.singulariti-home) :where(.diagram) .return {
+  grid-area: 2/2/3/5;
+  position: relative;
+  color: var(--accent);
+}
+:where(.singulariti-home) :where(.diagram) .return span {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + var(--return-stroke) / 2);
+  translate: -50% -50%;
+  background: var(--paper);
+  padding: 0 0.7em;
+  font: 450 max(13px, 0.82em) var(--mono);
+}
+:where(.singulariti-home) :where(.diagram) .return-tip {
+  grid-area: 2/1;
+  place-self: start center;
+  width: 8px;
+  height: 8px;
+  border: solid var(--accent);
+  border-width: var(--return-stroke) 0 0 var(--return-stroke);
+  transform: translate(calc(var(--return-stroke) / 2), 1px) rotate(45deg);
+}
+:where(.singulariti-home) :where(.diagram) .devices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 5%;
+  text-align: center;
+}
+:where(.singulariti-home) :where(.diagram) .stack {
+  position: relative;
+  width: 100%;
+  padding-bottom: 2.35em;
+}
+:where(.singulariti-home) :where(.diagram) .stack span {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--faint);
+  font-size: max(13px, 0.91em);
+  line-height: 1.85;
+}
+:where(.singulariti-home) :where(.diagram) .stack span:first-child {
+  margin-top: 0.55em;
+  background: var(--tint);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+:where(.singulariti-home) :where(.diagram) .stack span:nth-child(2) {
+  border-top: 0;
+}
+:where(.singulariti-home) :where(.diagram) .stack:before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 2.35em;
+  left: 50%;
+  border-left: 1px solid var(--faint);
+}
+:where(.singulariti-home) :where(.diagram) .stack .cut {
+  top: calc(100% - 1.175em);
+}
+:where(.singulariti-home) :where(.diagram) .missing {
+  grid-column: 1/-1;
+  color: var(--muted);
+  font: 450 clamp(13px, 3.15cqw, 15px)/1.35 var(--mono);
+  padding: 0.36em 0.3em;
+  text-wrap: balance;
+  border: 1px dashed var(--faint);
+}
+@container (max-width:330px) {
+  :where(.singulariti-home) :where(.diagram) .node,
+  :where(.singulariti-home) :where(.diagram) .beyond button {
+    padding-inline: 0.45em;
+  }
+  :where(.singulariti-home) :where(.diagram) .blocked {
+    --stem: 4cqw;
+  }
+}
+:where(.singulariti-home) .continuum {
+  isolation: isolate;
+  background: linear-gradient(#010104, #0d0d0d 24svh);
+}
+.singulariti-home[data-theme="light"] .continuum {
+  background: #f5f5f5;
+}
+
+:where(.singulariti-home) #problem {
+  --type: 1;
+  --size: 1;
+  --paper: #0d0d0d;
+  --orbit: #c2acff;
+  --tip: #ffbedc;
+  --tail: #ffbedc;
+}
+.singulariti-home[data-theme="light"] #problem {
+  --paper: #f5f5f5;
+  --orbit: #7149be;
+  --tip: #a93679;
+  --tail: #a93679;
+}
+:where(.singulariti-home) #problem-title {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  text-align: center;
+  font:
+    500 clamp(30px, 6.08vw, 128px)/1.04 "Home DM Sans",
+    sans-serif;
+  letter-spacing: -0.049em;
+}
+:where(.singulariti-home) #problem-title span {
+  display: block;
+}
+:where(.singulariti-home) .planet-stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+  padding: 76px 0;
+}
+:where(.singulariti-home) .planet-copy {
+  width: 36%;
+  margin-left: 57%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 55px;
+  flex: none;
+}
+:where(.singulariti-home) .planet-copy article {
+  container-type: inline-size;
+}
+:where(.singulariti-home) .planet-copy article::before {
+  content: attr(aria-label);
+  display: block;
+  color: var(--tip);
+  font:
+    500 16px "Home DM Sans",
+    sans-serif;
+  margin-bottom: 12px;
+}
+:where(.singulariti-home) .pinned-planet article::before {
+  display: none;
+}
+:where(.singulariti-home) .planet-copy h3 {
+  font:
+    500 calc(min(5.05vw, 9vh) * var(--type))/1.04 "Home DM Sans",
+    sans-serif;
+  letter-spacing: -0.049em;
+  text-wrap: balance;
+  margin: 0;
+}
+:where(.singulariti-home) .planet-copy .diagram {
+  --text: "Space Grotesk", sans-serif;
+  --mono: "Geist Mono", monospace;
+  --accent: var(--tip);
+  --tint: color-mix(in srgb, var(--tip) 11%, var(--paper));
+  --muted: color-mix(in srgb, var(--ink) 72%, var(--paper));
+  --faint: color-mix(in srgb, var(--ink) 44%, var(--paper));
+  width: min(100%, 450px);
+  margin: clamp(14px, 5cqw, 32px) 0;
+  font-size: clamp(13px, min(3.95cqw, 2.25vh), 19px);
+}
+:where(.singulariti-home) .planet-copy p {
+  font:
+    400 clamp(16px, 1.4vw, 23px)/1.48 "Space Grotesk",
+    sans-serif;
+  color: var(--faint);
+  letter-spacing: -0.023em;
+  margin: 0;
+  max-width: 38ch;
+}
+:where(.singulariti-home) .planet-art {
+  position: absolute;
+  width: min(calc(65vw / var(--size)), 88vh);
+  aspect-ratio: 1;
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--size)) translateX(8.4%);
+}
+:where(.singulariti-home) .planet-art:empty {
+  display: none;
+}
+:where(.singulariti-home) .planet-art canvas {
+  position: absolute;
+  inset: 8%;
+  width: 84%;
+  height: 84%;
+  border-radius: 50%;
+}
+:where(.singulariti-home) .planet-art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: none;
+}
+:where(.singulariti-home) .planet-art .arc {
+  stroke: url(#planetFade);
+  stroke-width: 1.3;
+  fill: none;
+}
+:where(.singulariti-home) .chapterName {
+  position: absolute;
+  font:
+    400 clamp(21px, 2.1vw, 38px)/1.1 "Home DM Sans",
+    sans-serif;
+  letter-spacing: -0.035em;
+  color: var(--tip);
+  top: 50%;
+  left: 91%;
+  transform-origin: left center;
+  transform: translateY(-50%) scale(var(--scale));
+  text-shadow: 0 0 8px var(--bg);
+}
+:where(.singulariti-home) .chapterName:nth-last-child(3) {
+  top: 27.67%;
+}
+:where(.singulariti-home) .chapterName:nth-last-child(2) {
+  left: 97%;
+}
+:where(.singulariti-home) .chapterName:last-child {
+  top: 72.33%;
+}
+:where(.singulariti-home) .pinned-planet {
+  height: var(--travel);
+}
+:where(.singulariti-home) .pinned-planet .planet-stage,
+:where(.singulariti-home) .pinned-planet #problem-title {
+  position: sticky;
+  top: 0;
+}
+:where(.singulariti-home) .pinned-planet .planet-stage {
+  height: 100dvh;
+  margin-top: -100dvh;
+}
+:where(.singulariti-home) .pinned-planet article {
+  grid-area: 1/1;
+  align-self: center;
+}
+@media (max-height: 700px) {
+  :where(.singulariti-home) .pinned-planet .planet-stage {
+    padding-block: 64px 32px;
+  }
+  :where(.singulariti-home) .planet-copy .diagram {
+    margin-block: 14px;
+  }
+}
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  :where(.singulariti-home) #problem-title {
+    font-size: 7.55vw;
+  }
+  :where(.singulariti-home) .planet-stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4vh;
+    padding: 68px 6% 36px;
+  }
+  :where(.singulariti-home) .planet-art {
+    position: relative;
+    width: min(66vw, 39svh, calc(73vw / var(--size)));
+    flex: none;
+    top: auto;
+    left: -50vw;
+    transform: scale(var(--size)) translateX(8.4%);
+  }
+  :where(.singulariti-home) .pinned-planet .planet-art {
+    max-width: var(--art-room, 100vw);
+  }
+  :where(.singulariti-home) .chapterName {
+    font-size: clamp(16px, 4.35vw, 26px);
+  }
+  :where(.singulariti-home) .planet-copy {
+    width: min(100%, 560px);
+    margin: 0 auto;
+  }
+  :where(.singulariti-home) .planet-copy h3 {
+    font-size: calc(min(8.9vw, 5.6vh) * var(--type));
+  }
+  :where(.singulariti-home) .planet-copy h3 br {
+    display: none;
+  }
+  :where(.singulariti-home) .planet-copy p {
+    font-size: clamp(16px, 2vh, 20px);
+  }
+  :where(.singulariti-home) .pinned-planet article {
+    align-self: start;
+  }
+  @media (max-height: 700px) {
+    :where(.singulariti-home) .pinned-planet .planet-stage {
+      padding-block: 64px 24px;
+      gap: 2vh;
+    }
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  :where(.singulariti-home) .planet-art {
+    width: 40vw;
+    left: 0;
+  }
+  :where(.singulariti-home) .planet-copy h3 {
+    font-size: 4vw;
+  }
+}

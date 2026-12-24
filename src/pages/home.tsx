@@ -1,26 +1,29 @@
-import React from "react";
-import AuraCTA from "../components/AuraCTA";
 import HeroSection from "../components/hero";
-import ProductJourney from "../components/ProductJourney";
-import Section2 from "../components/section2";
-import Section3 from "../components/section3";
+import HomeVision from "../components/HomeVision";
+import HomeProblem from "../components/HomeProblem";
+import HomeAura from "../components/HomeAura";
+import HomeCrux from "../components/HomeCrux";
+import { useHomeMotion } from "../components/animations/HomeMotion";
+import "./home.css";
+import "../components/animations/PlanetAnimation.css";
+import "../components/animations/ProductReveal.css";
 
-const HomePage: React.FC = () => (
-  <>
-    <div className="content-container">
+const HomePage = ({ light }: { light: boolean }) => {
+  const root = useHomeMotion(light);
+  return (
+    <div
+      className="singulariti-home"
+      data-theme={light ? "light" : "dark"}
+      ref={root}
+    >
       <HeroSection />
-    </div>
-    <div className="home-white-transition">
-      <div className="content-container flow-root">
-        <Section2 />
-        <Section3 />
-      </div>
-      <ProductJourney />
-      <div className="content-container flow-root">
-        <AuraCTA />
+      <div className="continuum">
+        <HomeVision />
+        <HomeProblem />
+        <HomeAura />
+        <HomeCrux />
       </div>
     </div>
-  </>
-);
-
+  );
+};
 export default HomePage;

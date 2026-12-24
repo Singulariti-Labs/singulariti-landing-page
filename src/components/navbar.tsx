@@ -1,94 +1,115 @@
-import React, { useState } from "react";
+import { useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import logo from "../assets/singulariti-logo.png";
-import { useNavigate, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 
-const Navbar: React.FC = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
+const links = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/aura", label: "Aura" },
+];
+
+type NavbarProps = {
+  light: boolean;
+  toggleTheme: () => void;
+};
+
+const Navbar = ({ light, toggleTheme }: NavbarProps) => {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuToggle = useRef<HTMLButtonElement>(null);
+  const reducedMotion = useReducedMotion();
+  const themeLabel = light ? "Switch to dark mode" : "Switch to light mode";
 
-  const handleHomeClick = () => {
+  function followLink(to: string) {
     setIsMenuOpen(false);
-    if (location.pathname === "/") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } else {
-      navigate("/");
+    if (pathname === to) {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "instant" : "smooth" });
     }
-  };
+  }
 
-  const handleJoinWaitlistClick = () => {
-    setIsMenuOpen(false);
-    navigate("/aura");
-  };
+  const navigation = links.map(({ to, label }) => (
+    <NavLink key={to} to={to} end onClick={() => followLink(to)} className="nav-link">
+      {label}
+    </NavLink>
+  ));
+  const getAura = (
+    <Link to="/aura" onClick={() => followLink("/aura")} className="nav-cta">
+      Get Your Aura
+    </Link>
+  );
 
   return (
-    <nav className="w-full relative">
-      <div className="w-full h-14 flex items-center justify-between">
-        {/* Logo */}
-        <div
-          className="flex items-center cursor-pointer group"
-          onClick={handleHomeClick}
+    <nav
+      aria-label="Main"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && isMenuOpen) {
+          setIsMenuOpen(false);
+          menuToggle.current?.focus();
+        }
+      }}
+    >
+      <div className="grid h-[var(--nav-height)] grid-cols-[1fr_auto_1fr] items-center">
+        <Link
+          to="/"
+          onClick={() => followLink("/")}
+          aria-label="Singulariti home"
+          className="flex h-full items-center justify-self-start"
         >
-          <img
-            src={logo}
-            alt="Singulariti Logo"
-            className="h-14 w-auto object-contain"
-          />
-        </div>
+          {isHome ? (
+            <span className="home-brand">
+              <span className="mark" aria-hidden="true" />Singulariti
+            </span>
+          ) : (
+            <img
+              src={logo}
+              alt="Singulariti Logo"
+              className="h-[var(--nav-height)] w-auto object-contain"
+            />
+          )}
+        </Link>
 
-        {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden items-center gap-8 md:flex">{navigation}</div>
+
+        <div className="col-start-3 flex items-center justify-self-end md:gap-3">
+          {isHome && (
+            <button
+              type="button"
+              aria-label={themeLabel}
+              title={themeLabel}
+              onClick={toggleTheme}
+              className="nav-icon"
+            >
+              {light ? <Moon size={20} /> : <Sun size={20} />}
+            </button>
+          )}
+          <div className="hidden md:block">{getAura}</div>
           <button
-            onClick={handleHomeClick}
-            className="text-[#141413] text-[15px] font-medium opacity-70 hover:opacity-100 transition-all duration-200"
+            ref={menuToggle}
+            type="button"
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen(open => !open)}
+            className="nav-icon md:hidden"
           >
-            Home
-          </button>
-
-          <button
-            onClick={handleJoinWaitlistClick}
-            className="bg-[#141413] text-[#F0EEE6] px-4 py-2 rounded-[5px] text-[14px] font-medium hover:bg-[#141413]/60 hover:text-[#F0EEE6] transition-all duration-200"
-          >
-            Get Your Aura
+            {isMenuOpen ? <X /> : <Menu />}
           </button>
         </div>
-
-        {/* Mobile Menu Toggle */}
-        <button
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          type="button"
-          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={isMenuOpen}
-          className="md:hidden flex size-11 items-center justify-center rounded-full text-[#141413] transition-colors duration-200 hover:bg-white/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#141413]"
-        >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
       </div>
 
-      {/* Mobile Menu Dropdown */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="nav-glass-menu md:hidden absolute top-full left-0 right-0 px-6 py-6 flex flex-col gap-4"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: reducedMotion ? 0 : 0.2 }}
+            className="nav-glass-menu absolute inset-x-0 top-full flex flex-col gap-1 px-[6%] pb-5 md:hidden"
           >
-            <button
-              onClick={handleHomeClick}
-              className="text-[#141413] text-lg font-medium opacity-70 hover:opacity-100 text-left"
-            >
-              Home
-            </button>
-            <button
-              onClick={handleJoinWaitlistClick}
-              className="bg-[#141413] text-[#F0EEE6] w-full py-2 rounded-xl text-md font-medium"
-            >
-              Get Your Aura
-            </button>
+            {navigation}
+            {getAura}
           </motion.div>
         )}
       </AnimatePresence>
