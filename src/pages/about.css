@@ -1,0 +1,9 @@
+.about-watermark {
+  background: url("../assets/singulariti_2.0-monochrome.svg") center / auto 100% no-repeat;
+  opacity: 0.09;
+}
+
+.dark .about-watermark {
+  background-image: url("../assets/singulariti_2.0.svg");
+  opacity: 0.11;
+}

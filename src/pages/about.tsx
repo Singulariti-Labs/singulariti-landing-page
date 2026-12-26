@@ -1,13 +1,20 @@
+import "./about.css";
+
 const About = () => {
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-[#F0EEE6] overflow-hidden">
+    <div className="relative isolate pt-16 pb-12 md:pt-12 md:pb-16">
+      <div
+        aria-hidden="true"
+        className="about-watermark pointer-events-none absolute inset-0 -z-10"
+      />
+
       {/* Back button */}
       <button
         onClick={() => window.history.back()}
-        className="absolute top-6 left-6 z-20 inline-flex items-center text-black/70 hover:text-black transition-colors duration-200 backdrop-blur-sm bg-white/30 !px-4 !py-2 rounded-full"
+        className="absolute top-2 -left-3 inline-flex min-h-11 items-center rounded-full px-3 text-sm text-foreground transition-colors hover:bg-foreground/10 md:top-4"
       >
         <svg
-          className="w-5 h-5 !mr-2"
+          className="mr-2 size-4"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -22,64 +29,47 @@ const About = () => {
         Back
       </button>
 
-      {/* Heading Section */}
-      <div className="w-full text-center !pt-24 !px-4 relative z-10">
-        <h1 className="text-5xl lg:text-7xl font-medium text-black !mb-8 drop-shadow-[0_4px_5px_rgba(0,0,0,0.25)]">
-          Singulariti
-        </h1>
-      </div>
-      {/* Content Section */}
-      <div className="flex-1 flex items-start justify-center px-6 md:px-12 lg:px-4 pb-24 pt-4 relative z-10">
-        <div className="w-full max-w-full md:max-w-[85%] lg:max-w-[60%] xl:max-w-[50%]">
-          <div className="space-y-6 md:space-y-8 text-black text-[16px] sm:text-[18px] md:text-xl font-medium leading-relaxed font-darker">
-            <p>
-              Every great leap in human history began with a new way to connect — not just with each other,
-              but with the machines we create.
-            </p>
+      <h1 className="mb-8 text-center font-['Home_DM_Sans',sans-serif] text-[clamp(50px,6.25vw,80px)] leading-[1.05] font-medium tracking-[-0.055em] md:mb-10">
+        Singulariti
+      </h1>
+      <div className="mx-auto max-w-[680px] space-y-8 font-['Space_Grotesk',sans-serif] text-base leading-[1.4] tracking-[-0.02em] text-pretty md:space-y-[42px] md:text-[17px]">
+        <p className="text-[19px] leading-[1.3] font-medium text-balance md:text-[21px]">
+          At Singulariti, we are building personal intelligence for everyone.
+        </p>
 
-            <p>
-              In the early days, when computers were first adopted by companies, interaction with machines happened entirely
-              through hardware — buttons, switches, and blinking lights. Then came the Operating System, and suddenly,
-              machines could understand commands. The Graphical User Interface followed,
-              turning code into clicks and creating a new layer of interaction — software.
-            </p>
+        <p>
+          Every great leap in human history began with a new way to connect, both with each
+          other and with the machines we create. From switches to commands, from commands
+          to clicks, every era of computing introduced a new way to interact with technology.
+        </p>
 
-            <p>
-              Then came the Internet era. In its early days, the internet was vast, chaotic, and unorganized — until
-              Google gave us a way to talk to it through a simple search box. Soon after, browsers became the interface
-              to explore the digital universe. Each era of technology found its way to the masses only after a new,
-              simpler way of interaction was born.
-            </p>
+        <p>
+          Today, we stand at the dawn of another revolution — Artificial Intelligence.
+          Like every great technology before it, AI needs a new kind of interface. Almost
+          everything in today’s digital world is designed for humans. Very little is built
+          for AI.
+        </p>
 
-            <p>Now, we stand at the dawn of another revolution — Artificial Intelligence.</p>
+        <p>
+          At Singulariti, we believe the future belongs to Personal Intelligence.
+          An intelligence that understands you, grows with you, and can get things done on your
+          behalf in the real world.
+        </p>
 
-            <p>
-              But just like every great technology before it, AI too needs a new interface —
-              a completely new experience for humans to interact, understand, and create with it.
-            </p>
+        <p>
+          We believe the computer of the future will be a personal AI computer sitting at your
+          home, connected to all your apps, devices, wearables, and smart home appliances.
+          It will gather context from all your devices and your everyday life, understand your
+          habits, and become more capable with every interaction. In time, it will know you
+          well enough to act unprompted, in ways you would never have thought to ask for.
+        </p>
 
-            <p>At Singulariti, we believe that the future is Personal AI.</p>
-
-            <p>
-              For AI to reach the masses, it has to become personal — woven into the lives of every person,
-              every home, every hand. The next high-stakes conversation the world will have won't be about AI itself
-              — it will be about Personal Assistant. An AI that belongs to you, understands you, evolves with you,
-              and becomes an extension of how you think, create, and live.
-            </p>
-
-            <p>
-              We're building towards a future where everyone has their own Personal Assistant — just as we have our own
-              computers & smartphones. But to make this vision real, it's not enough to build software or hardware alone.
-              To make Personal Assistant a reality, we must build a complete ecosystem — one where every piece falls perfectly
-              into place, igniting the domino effect of global adoption.
-            </p>
-
-            <p>
-              At Singulariti we are building the foundation for the next era of technology, where the experience of how humans
-              and machines interact will change forever.
-            </p>
-          </div>
-        </div>
+        <p>
+          For AI to be truly personal, it must run locally on hardware you own. You
+          shouldn’t have to trust an AI lab with that much access to your life and rent your
+          own intelligence back. At Singulariti, we’re bringing hardware and software
+          together to build a future where everyone has their own personal intelligence.
+        </p>
       </div>
     </div>
   );

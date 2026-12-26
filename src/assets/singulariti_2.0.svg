@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-159 -230 318 460" fill="url(#silver)">
+  <title>Singulariti</title>
+  <defs>
+    <linearGradient id="silver" x1="4%" y1="10%" x2="91%" y2="85%">
+      <stop stop-color="#a5acb6"/>
+      <stop offset=".14" stop-color="#ffffff"/>
+      <stop offset=".32" stop-color="#c7ccd6"/>
+      <stop offset=".5" stop-color="#ffffff"/>
+      <stop offset=".69" stop-color="#e3e7ee"/>
+      <stop offset=".8" stop-color="#a6acb6"/>
+      <stop offset="1" stop-color="#fafafa"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0%" y1="0%" x2="80%" y2="100%">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".23" stop-color="#757983"/>
+      <stop offset=".36" stop-color="#ffffff"/>
+      <stop offset=".66" stop-color="#f5f7fa"/>
+      <stop offset=".82" stop-color="#858b96"/>
+      <stop offset="1" stop-color="#eef1f7"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="white" stop-opacity=".85"/>
+      <stop offset=".32" stop-color="#ecf3ff" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#dce7ff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="spark">
+      <circle r="24" fill="url(#glow)"/>
+      <path fill="white" d="M0 -19 Q.8 -1 2.6 -1 L16 0 Q1 .6 1 2 L0 19 Q-.8 1 -2.6 1 L-16 0 Q-1 -.6 -1 -2Z"/>
+    </g>
+    <g id="rim" stroke="url(#edge)" stroke-width="1.6" fill="none">
+      <path d="M69 -145 C30 -184 -43 -187 -89 -135 C-112 -110 -121 -81 -121 -43 V52 C-121 104 -91 116 -108 149"/>
+      <path d="M-105 148 L-20 26 C-75 92 -97 64 -97 12 V-47 C-97 -126 -16 -185 69 -145"/>
+    </g>
+  </defs>
+  <path d="M78 -138
+    C39 -187 -43 -190 -92 -137
+    C-116 -111 -125 -81 -125 -43
+    V52
+    C-125 104 -93 116 -110 151
+    L-151 222
+    L-2 3
+    C-64 78 -92 67 -92 12
+    V-47
+    C-92 -126 -10 -179 78 -138Z"/>
+  <path transform="rotate(180)" d="M78 -138
+    C39 -187 -43 -190 -92 -137
+    C-116 -111 -125 -81 -125 -43
+    V52
+    C-125 104 -93 116 -110 151
+    L-151 222
+    L-2 3
+    C-64 78 -92 67 -92 12
+    V-47
+    C-92 -126 -10 -179 78 -138Z"/>
+  <use href="#rim"/>
+  <use href="#rim" transform="rotate(180)"/>
+  <use href="#spark" transform="translate(41 -60) rotate(-39)"/>
+  <use href="#spark" transform="translate(-15 -170) rotate(-32) scale(.58)"/>
+  <use href="#spark" transform="translate(64 154) rotate(-23) scale(.47)"/>
+</svg>
