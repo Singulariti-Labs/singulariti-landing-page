@@ -227,7 +227,7 @@ const AuraDynamicIsland: React.FC<AuraDynamicIslandProps> = ({
           >
             {hasEdgeControls ? cancelControl : null}
             <span
-              className={`aura-dynamic-island__label shrink-0 bg-clip-text font-['Inter',system-ui,sans-serif] text-[clamp(8px,0.9vw,12px)] leading-[1.2] font-normal tracking-[-0.025em] text-transparent text-shadow-[0_1px_5px_rgba(0,0,0,0.16)] ${
+              className={`aura-dynamic-island__label shrink-0 bg-clip-text text-[clamp(8px,0.9vw,12px)] leading-[1.2] font-normal tracking-[-0.025em] text-transparent text-shadow-[0_1px_5px_rgba(0,0,0,0.16)] ${
                 shouldReduceMotion || !hasLabelShimmer
                   ? "aura-dynamic-island__label--static"
                   : "aura-dynamic-island__label--animated"

@@ -1,0 +1,163 @@
+.aura-page {
+  font: 400 16px/1.45 "Space Grotesk", sans-serif;
+  letter-spacing: -0.023em;
+}
+
+.aura-page :is(h2, h3) {
+  font-family: "Home DM Sans", sans-serif;
+  font-weight: 450;
+  line-height: 1.055;
+  letter-spacing: -0.048em;
+}
+
+.aura-page button {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+#aura-apps-title + .aura-description {
+  text-wrap: balance;
+}
+
+.aura-apps-marquee {
+  display: flex;
+  width: min(100%, 1280px);
+  margin-top: clamp(40px, 5vw, 76px);
+  padding-block: 8px;
+  overflow-x: auto;
+}
+
+.aura-apps-marquee ul {
+  display: flex;
+  flex: none;
+  justify-content: space-around;
+  min-width: 100%;
+}
+
+.aura-apps-marquee li {
+  display: grid;
+  place-items: center;
+  width: clamp(90px, 11vw, 152px);
+}
+
+.aura-apps-marquee img {
+  width: clamp(40px, 4.2vw, 56px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+@keyframes aura-apps-scroll {
+  to { transform: translateX(-100%); }
+}
+
+.aura-hero-logo {
+  width: min(86vw, 82svh, 1150px);
+  aspect-ratio: 1;
+  background-color: var(--foreground);
+  mask: url("../assets/aura-orbit.png") center / contain no-repeat;
+  opacity: 0.11;
+}
+
+@keyframes aura-tilt {
+  from { rotate: -8deg; }
+  to { rotate: 8deg; }
+}
+
+@keyframes aura-breathe {
+  from { scale: 1; opacity: 0.08; }
+  to { scale: 1.06; opacity: 0.14; }
+}
+
+@keyframes aura-title-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@keyframes aura-feature-rise {
+  from {
+    translate: 0 min(9vh, 88px);
+    scale: 0.95;
+  }
+  to {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aura-apps-marquee {
+    overflow: clip;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  }
+
+  .aura-apps-marquee ul {
+    animation: aura-apps-scroll linear infinite;
+  }
+
+  .aura-apps-marquee:is(:hover, :focus) ul {
+    animation-play-state: paused;
+  }
+
+  .aura-hero-logo {
+    animation:
+      aura-tilt 7s ease-in-out infinite alternate,
+      aura-breathe 3.5s ease-in-out infinite alternate;
+  }
+
+  .aura-page h1 {
+    animation: aura-title-in 900ms ease-out;
+  }
+
+  /* Match Home's smoothstep easing. The sticky voice title has its own timeline. */
+  @supports (animation-timeline: view()) and (animation-range: 0% 24vh) {
+    .aura-page :is(h2, h3):not(#aura-voice-title, .aura-feature-copy h3),
+    .aura-page #aura-explore-title + .aura-description {
+      animation: aura-title-in auto cubic-bezier(0.333, 0, 0.667, 1) backwards;
+      animation-timeline: view();
+      animation-range: 0% 24vh;
+    }
+
+    /* Each side-by-side row shares one timeline so its copy waits for the visual to settle. */
+    .aura-feature-card {
+      view-timeline-name: --aura-feature;
+    }
+
+    .aura-feature-visual {
+      animation: aura-feature-rise auto cubic-bezier(0.25, 0.6, 0.35, 1) backwards;
+      animation-timeline: --aura-feature;
+      animation-range: entry 0% entry 50%;
+    }
+
+    .aura-feature-copy {
+      animation: aura-title-in auto cubic-bezier(0.333, 0, 0.667, 1) backwards;
+      animation-timeline: --aura-feature;
+      animation-range: entry 50% entry 95%;
+    }
+
+    /* In stacked cards the copy can still be offscreen when the image settles. */
+    @media (width < 48rem) {
+      .aura-feature-visual,
+      .aura-feature-copy {
+        animation-timeline: view();
+        animation-range: entry 0% entry 90%;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura-apps-marquee ul[aria-hidden="true"] {
+    display: none;
+  }
+
+  html:has(.aura-page) {
+    scroll-behavior: auto;
+  }
+}

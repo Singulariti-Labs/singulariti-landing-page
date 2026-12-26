@@ -1,5 +1,6 @@
 @import "./App.css";
 @import "tailwindcss";
+@import "./components/AuraTypography.css";
 
 @font-face {
   font-family: "Home DM Sans";
@@ -19,9 +20,6 @@
 @layer base {
   :root {
     --nav-height: 3.5rem;
-    --bg-primary: #F0EEE6;
-    --text-primary: #141413;
-    --accent-primary: #141413;
     --product-purple-deep: #663491;
     --product-purple-mid: #9b6fc0;
     --product-purple-bright: #b798d5;
@@ -34,8 +32,8 @@
     line-height: 1.5;
     font-weight: 400;
 
-    color: var(--text-primary);
-    background-color: var(--bg-primary);
+    color: var(--foreground);
+    background-color: var(--background);
 
     font-synthesis: none;
     text-rendering: optimizeLegibility;
@@ -55,59 +53,30 @@
 
 @layer components {
   .home-brand {
-    display: flex;
-    align-items: center;
-    gap: 0.38em;
-    font: 600 clamp(23px, 1.78vw, 32px)/1.15 "Home DM Sans", sans-serif;
-    letter-spacing: -0.035em;
-    white-space: nowrap;
+    width: 100%;
+    height: 46px;
+    background: url(./assets/singulariti_2.0-monochrome.svg) center / contain no-repeat;
   }
 
-  .home-brand .mark {
-    width: 2.02em;
-    height: 1.2em;
-    background: currentColor;
-    mask:
-      linear-gradient(#fff 0 0),
-      url(./assets/mark-light.png) 50% 50.8% / 174% auto no-repeat;
-    mask-mode: alpha, luminance;
-    mask-composite: exclude;
-  }
-
-  .nav-glass:is([data-theme="dark"], [data-dark-panel]) .mark {
-    mask: url(./assets/mark-dark.png) 53% 50.5% / 192% auto no-repeat;
-    mask-mode: luminance;
-  }
-
-  @media (max-width: 870px) {
-    .home-brand {
-      font-size: 21px;
-      gap: 0.31em;
-    }
-  }
-
-  @media (max-width: 365px) {
-    .home-brand {
-      font-size: 19px;
-    }
-  }
-
-  @media (max-height: 530px) and (orientation: landscape) {
-    .home-brand {
-      font-size: 20px;
-    }
+  .dark .home-brand,
+  .nav-glass[data-dark-panel] .home-brand {
+    background-image: url(./assets/singulariti_2.0.svg);
   }
 
   .nav-glass {
-    --nav-ink: #141413;
-    --nav-contrast: #f0eee6;
+    --nav-ink: var(--foreground);
+    --nav-contrast: var(--background);
     color: var(--nav-ink);
   }
 
   /* Keep the foreground legible as the hero and black Crux panel pass underneath. */
-  .nav-glass:is([data-theme="dark"], [data-dark-panel]) {
+  .nav-glass[data-dark-panel] {
     --nav-ink: #fafafa;
-    --nav-contrast: #141413;
+    --nav-contrast: #000;
+  }
+
+  .nav-glass-menu {
+    background-color: color-mix(in srgb, var(--nav-contrast) 90%, transparent);
   }
 
   .nav-glass::before,
@@ -248,7 +217,6 @@
     padding: 0;
     min-height: 100%;
     min-width: 320px;
-    background-color: var(--bg-primary);
     /* ✅ allow horizontal overflow at html level, will be clipped by body */
     overflow-x: visible;
   }
@@ -258,7 +226,6 @@
     padding: 0;
     min-height: 100%;
     min-width: 320px;
-    background-color: var(--bg-primary);
 
     /* ✅ improve trackpad scroll reliability */
     touch-action: pan-y;
@@ -397,7 +364,6 @@
     -webkit-backdrop-filter: blur(4px) brightness(35%);
     backdrop-filter: blur(4px) brightness(35%);
     transform: translateX(-50%);
-    font-family: var(--font-inter);
     font-size: clamp(6px, 0.8vw, 12px);
     line-height: 1.2;
     font-weight: 400;
@@ -521,7 +487,6 @@
     flex-direction: column;
     gap: clamp(4px, 1.05cqi, 11px);
     overflow: hidden;
-    font-family: var(--font-inter);
     font-size: clamp(5.5px, 1.6cqi, 13px);
     line-height: 1.35;
     font-weight: 500;
@@ -770,14 +735,5 @@
     filter: none;
     opacity: 1;
     transform: none;
-  }
-}
-
-/* ---------- Light mode tweak ---------- */
-@layer base {
-  @media (prefers-color-scheme: light) {
-    :root {
-      background-color: #F0EEE6;
-    }
   }
 }

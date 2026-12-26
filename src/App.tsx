@@ -1,4 +1,4 @@
-import { Suspense, lazy, useLayoutEffect, useState, useSyncExternalStore } from 'react';
+import { Suspense, lazy, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Navbar from './components/navbar';
 import Footer from './components/footer';
@@ -19,7 +19,7 @@ function subscribeToTheme(onChange: () => void) {
 
 const RouteFallback = ({ home }: { home: boolean }) => (
   <div
-    className={home ? "min-h-dvh" : "min-h-[50dvh] w-full bg-[#F0EEE6]"}
+    className={home ? "min-h-dvh" : "min-h-[50dvh] w-full"}
     aria-label="Loading page"
     role="status"
   />
@@ -27,31 +27,74 @@ const RouteFallback = ({ home }: { home: boolean }) => (
 
 function App() {
   const location = useLocation();
+  const headerRef = useRef<HTMLElement>(null);
   const isHome = location.pathname === "/";
   const systemLight = useSyncExternalStore(subscribeToTheme, () => !darkMode.matches);
-  const [lightOverride, setLightOverride] = useState<boolean | null>(null);
+  const [lightOverride, setLightOverride] = useState(() => {
+    const theme = document.documentElement.dataset.theme;
+    return theme ? theme === "light" : null;
+  });
   const light = lightOverride ?? systemLight;
-  const background = isHome ? (light ? "bg-[#f5f5f5]" : "bg-black") : "bg-[#F0EEE6]";
-  const hideNavbar = location.pathname === "/notify-me";
+  const fullWidth = ["/", "/aura", "/join-waitlist"].includes(location.pathname);
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("dark", !light);
+    const color = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (color) color.content = getComputedStyle(root).getPropertyValue("--background").trim();
+  }, [light]);
+
+  function toggleTheme() {
+    const next = light ? "dark" : "light";
+    setLightOverride(!light);
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("singulariti.theme", next);
+    } catch { /* Keep the choice in memory when storage is unavailable. */ }
+  }
 
   useLayoutEffect(() => {
     if (!window.location.hash) window.scrollTo({ top: 0, behavior: "instant" });
   }, [location.pathname]);
 
-  return (
-    <div className={`flex flex-col min-h-screen ${background}`}>
-      {!hideNavbar && (
-        <header
-          className={`nav-glass ${isHome ? "fixed" : "sticky"} top-0 z-50 w-full`}
-          data-theme={isHome && !light ? "dark" : "light"}
-        >
-          <div className="content-container">
-            <Navbar light={light} toggleTheme={() => setLightOverride(!light)} />
-          </div>
-        </header>
-      )}
+  // Crux and the footer stay black in the light theme.
+  useLayoutEffect(() => {
+    if (!light) return;
+    const header = headerRef.current;
+    if (!header) return;
+    const updateContrast = () => {
+      // The home route loads lazily, so its artwork may appear after the header.
+      const panel = document.querySelector(".crux-art, #footer");
+      header.toggleAttribute(
+        "data-dark-panel",
+        !!panel && panel.getBoundingClientRect().top <= header.offsetHeight / 2,
+      );
+    };
+    let frame = 0;
+    function queueContrast() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateContrast);
+    }
+    updateContrast();
+    window.addEventListener("scroll", queueContrast, { passive: true });
+    window.addEventListener("resize", queueContrast);
+    return () => {
+      window.removeEventListener("scroll", queueContrast);
+      window.removeEventListener("resize", queueContrast);
+      cancelAnimationFrame(frame);
+      header.removeAttribute("data-dark-panel");
+    };
+  }, [light, location.pathname]);
 
-      <main className={['/', '/aura'].includes(location.pathname) ? 'w-full flex-grow' : 'content-container flex-grow'}>
+  return (
+    <div className="flex flex-col min-h-screen bg-background text-foreground">
+      <header ref={headerRef} className="nav-glass fixed top-0 z-50 w-full">
+        <div className="content-container">
+          <Navbar light={light} toggleTheme={toggleTheme} />
+        </div>
+      </header>
+
+      <main className={`flex-grow ${fullWidth ? "w-full" : "content-container"} ${isHome ? "" : "pt-[var(--nav-height)]"}`}>
         <Suspense fallback={<RouteFallback home={isHome} />}>
           <Routes>
             <Route path="/" element={<HomePage light={light} />} />

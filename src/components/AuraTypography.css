@@ -1,0 +1,34 @@
+:where(.singulariti-home) .aura-copy h2 {
+  font: 450 clamp(64px, min(8.4vw, 16svh), 168px)/0.99 "Home DM Sans", sans-serif;
+  letter-spacing: -0.069em;
+}
+
+:where(.singulariti-home) .aura-copy p,
+.aura-page .aura-description {
+  font: 400 clamp(17px, 1.44vw, 26px)/1.45 "Space Grotesk", sans-serif;
+  letter-spacing: -0.023em;
+  text-wrap: pretty;
+}
+
+:where(.singulariti-home) .product-explore,
+.aura-page .aura-action {
+  font: 500 clamp(15px, 1.1vw, 19px)/1.4 "Space Grotesk", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  :where(.singulariti-home) .aura-copy h2 {
+    font-size: clamp(48px, 14vw, 94px);
+  }
+
+  :where(.singulariti-home) .aura-copy p,
+  .aura-page .aura-description {
+    font-size: clamp(17px, 2.1svh, 23px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 519px) {
+  :where(.singulariti-home) .aura-copy h2 {
+    font-size: 54px;
+  }
+}

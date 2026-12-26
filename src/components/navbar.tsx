@@ -2,7 +2,6 @@ import { useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import logo from "../assets/singulariti-logo.png";
 
 const links = [
   { to: "/", label: "Home" },
@@ -17,7 +16,6 @@ type NavbarProps = {
 
 const Navbar = ({ light, toggleTheme }: NavbarProps) => {
   const { pathname } = useLocation();
-  const isHome = pathname === "/";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuToggle = useRef<HTMLButtonElement>(null);
   const reducedMotion = useReducedMotion();
@@ -56,35 +54,23 @@ const Navbar = ({ light, toggleTheme }: NavbarProps) => {
           to="/"
           onClick={() => followLink("/")}
           aria-label="Singulariti home"
-          className="flex h-full items-center justify-self-start"
+          className="flex h-full w-11 items-center justify-self-start"
         >
-          {isHome ? (
-            <span className="home-brand">
-              <span className="mark" aria-hidden="true" />Singulariti
-            </span>
-          ) : (
-            <img
-              src={logo}
-              alt="Singulariti Logo"
-              className="h-[var(--nav-height)] w-auto object-contain"
-            />
-          )}
+          <span className="home-brand" aria-hidden="true" />
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">{navigation}</div>
 
         <div className="col-start-3 flex items-center justify-self-end md:gap-3">
-          {isHome && (
-            <button
-              type="button"
-              aria-label={themeLabel}
-              title={themeLabel}
-              onClick={toggleTheme}
-              className="nav-icon"
-            >
-              {light ? <Moon size={20} /> : <Sun size={20} />}
-            </button>
-          )}
+          <button
+            type="button"
+            aria-label={themeLabel}
+            title={themeLabel}
+            onClick={toggleTheme}
+            className="nav-icon"
+          >
+            {light ? <Moon size={20} /> : <Sun size={20} />}
+          </button>
           <div className="hidden md:block">{getAura}</div>
           <button
             ref={menuToggle}

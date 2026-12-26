@@ -195,13 +195,13 @@ const AuraFeatureVisual: React.FC<AuraFeatureVisualProps> = ({
   assetsReady,
 }) => {
   const visualRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(visualRef, { amount: 0.45 });
+  const isInView = useInView(visualRef);
   const shouldAnimate = isInView && assetsReady;
 
   return (
     <div
       ref={visualRef}
-      className={`@container relative aspect-[5/3] w-full overflow-hidden rounded-[12px] bg-[#DCD5FF] shadow-[0_5px_5px_rgba(45,27,86,0.16)] ${imageOnRight ? "md:order-2" : ""}`}
+      className={`aura-feature-visual @container relative aspect-[5/3] w-full overflow-hidden rounded-[12px] bg-[#DCD5FF] shadow-[0_5px_5px_rgba(45,27,86,0.16)] ${imageOnRight ? "md:order-2" : ""}`}
     >
       <img
         src={
@@ -273,14 +273,14 @@ const AuraFeatureCards: React.FC = () => {
 
   return (
     <section
-      className="w-full bg-white px-[20px] pb-[120px] md:px-[48px] md:pb-[160px] lg:px-[80px] lg:pb-[192px]"
+      className="w-full px-[20px] pb-[120px] md:px-[48px] md:pb-[160px] lg:px-[80px] lg:pb-[192px]"
       aria-label="Aura features"
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-[72px] md:gap-[96px] lg:gap-[120px]">
         {features.map((feature, index) => (
           <article
             key={feature.title}
-            className={`grid gap-[28px] md:items-end md:gap-[48px] lg:gap-[64px] ${feature.imageOnRight
+            className={`aura-feature-card grid gap-[28px] md:items-end md:gap-[48px] lg:gap-[64px] ${feature.imageOnRight
               ? "md:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] lg:grid-cols-[minmax(0,32fr)_minmax(0,68fr)]"
               : "md:grid-cols-[minmax(0,62fr)_minmax(0,38fr)] lg:grid-cols-[minmax(0,68fr)_minmax(0,32fr)]"
               }`}
@@ -292,13 +292,13 @@ const AuraFeatureCards: React.FC = () => {
             />
 
             <div
-              className={`w-full max-w-[400px] md:mb-[20px] ${feature.imageOnRight ? "md:order-1 md:justify-self-start" : "md:justify-self-end"
+              className={`aura-feature-copy w-full max-w-[400px] md:mb-[20px] ${feature.imageOnRight ? "md:order-1 md:justify-self-start" : "md:justify-self-end"
                 }`}
             >
-              <h3 className="m-0 max-w-[340px] text-balance font-['DM_Sans',system-ui,sans-serif] text-[28px] leading-[1.12] font-medium tracking-[-0.03em] text-[#141413] md:text-[30px] lg:text-[34px]">
+              <h3 className="m-0 max-w-[340px] text-balance text-[28px] md:text-[30px] lg:text-[34px]">
                 {feature.title}
               </h3>
-              <p className="mt-[16px] mb-0 max-w-[400px] font-['Darker_Grotesque',system-ui,sans-serif] text-[18px] leading-[1.45] font-medium text-[#3F3E3A] md:text-[19px] lg:text-[24px]">
+              <p className="mt-[16px] mb-0 max-w-[400px] aura-description text-muted-foreground">
                 {feature.description}
               </p>
             </div>

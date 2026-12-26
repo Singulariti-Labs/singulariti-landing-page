@@ -47,7 +47,7 @@ const JoinWaitlist = () => {
   };
 
   return (
-    <div className="relative min-h-screen w-screen overflow-hidden">
+    <div className="relative min-h-[calc(100svh-var(--nav-height))] w-full overflow-hidden">
       <img
         src={joinBg1440}
         srcSet={`${joinBg768} 768w, ${joinBg1440} 1440w, ${joinBg2160} 2160w`}
@@ -58,12 +58,12 @@ const JoinWaitlist = () => {
         height="4483"
         fetchPriority="high"
         decoding="async"
-        className="absolute inset-0 size-full object-cover object-center"
+        className="absolute inset-0 size-full object-cover object-center opacity-30 dark:opacity-15 [mask-image:linear-gradient(transparent,black_55%,transparent)]"
       />
-      <div className="relative z-10 flex min-h-screen w-full flex-col">
+      <div className="relative z-10 flex min-h-[calc(100svh-var(--nav-height))] w-full flex-col">
       <button
         onClick={() => window.history.back()}
-        className="absolute top-6 left-6 z-20 inline-flex items-center text-black/70 hover:text-black transition-colors duration-200 backdrop-blur-sm bg-white/30 !px-4 !py-2 rounded-full"
+        className="absolute top-6 left-6 z-20 inline-flex items-center text-foreground hover:bg-foreground/10 transition-colors duration-200 backdrop-blur-sm bg-background/90 !px-4 !py-2 rounded-full"
       >
         <svg
           className="w-5 h-5 !mr-2"
@@ -84,31 +84,31 @@ const JoinWaitlist = () => {
       {!isSubmitted ? (
         <>
           <div className="w-full text-center !pt-24 !px-4">
-            <h1 className="text-7xl lg:text-9xl font-medium text-black !mb-4">
+            <h1 className="text-7xl lg:text-9xl font-medium !mb-4">
               Get Aura
             </h1>
-            <p className="text-xl lg:text-3xl text-black/80 !mb-0">
+            <p className="text-xl lg:text-3xl text-muted-foreground !mb-0">
               Sign up to get early access for Aura
             </p>
           </div>
 
-          <div className="flex-1 flex items-center justify-center !px-4 !-mt-24">
+          <div className="flex-1 flex items-center justify-center !px-4 py-8">
             <div className="w-full max-w-xl">
               <form
                 onSubmit={handleSubmit}
-                className="flex gap-3 items-center bg-gradient-to-r from-amber-800/40 to-amber-900/50 !px-2 rounded-xl backdrop-blur-sm shadow-xl"
+                className="flex gap-3 items-center bg-card border border-border p-2 focus-within:ring-2 focus-within:ring-foreground max-sm:flex-col rounded-xl backdrop-blur-sm shadow-xl"
               >
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="flex-1 !px-4 !py-2 lg:!px-6 lg:!py-2 bg-transparent border-none outline-none text-white placeholder-white/60 text-lg"
+                  className="min-w-0 w-full flex-1 !px-4 !py-2 lg:!px-6 lg:!py-2 bg-transparent border-none outline-none text-foreground placeholder:text-muted-foreground text-lg"
                   placeholder="Type your email here"
                 />
                 <Button
                   type="submit"
-                  className="bg-white hover:bg-white/90 text-black !px-2 !py-2 lg:!px-6 lg:!py-4 rounded-md text-lg font-semibold whitespace-nowrap"
+                  className="max-sm:w-full h-auto !px-2 !py-2 lg:!px-6 lg:!py-4 rounded-md text-lg font-semibold whitespace-nowrap"
                 >
                   Join Waitlist
                 </Button>
@@ -117,7 +117,7 @@ const JoinWaitlist = () => {
           </div>
 
           <div className="w-full text-center !pb-8 !px-4">
-            <p className="text-md font-medium text-black/90">
+            <p className="text-md font-medium">
               We respect your privacy. Your information will never be shared.
             </p>
           </div>
@@ -125,15 +125,15 @@ const JoinWaitlist = () => {
       ) : (
         <div className="flex-1 flex items-center justify-center">
           <div className="w-full !px-4 text-center">
-            <h1 className="text-7xl lg:text-8xl font-medium text-black !mb-6">
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-medium !mb-6">
               Thanks For Joining Waitlist
             </h1>
-            <p className="text-xl lg:text-3xl text-black/80 !mb-12 leading-relaxed">
+            <p className="text-xl lg:text-3xl text-muted-foreground !mb-12 leading-relaxed">
               We will notify you. Access will be provided soon.
             </p>
             <Button
               onClick={handleBackToForm}
-              className="bg-white hover:bg-white/90 text-black !px-12 !py-6 rounded-lg text-xl font-semibold"
+              className="!px-12 !py-6 rounded-lg text-xl font-semibold"
             >
               Back to Home
             </Button>

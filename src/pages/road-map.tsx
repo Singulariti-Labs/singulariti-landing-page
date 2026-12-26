@@ -24,18 +24,18 @@ const RoadMap: React.FC = () => {
           height="535"
           fetchPriority="high"
           decoding="async"
-          className="absolute inset-0 size-full object-cover object-center"
+          className="absolute inset-0 size-full object-cover object-center opacity-60 dark:opacity-25 [mask-image:linear-gradient(black,transparent)]"
         />
         {/* Heading positioned bottom-left */}
         <div className="absolute bottom-10 left-10 z-10">
-          <h1 className="text-4xl md:text-8xl font-medium text-black [text-shadow:2px_4px_6px_rgba(0,0,0,0.4)]">
+          <h1 className="text-4xl md:text-8xl font-medium">
             Road Map
           </h1>
         </div>
       </section>
 
       {/* ===== Timeline Section ===== */}
-      <section className="relative w-full py-16 bg-[#F0EEE6] overflow-hidden">
+      <section className="relative w-full py-16 overflow-hidden">
         {/* ===== 1st ===== */}
         <div className="max-w-5xl mx-auto !px-6">
           <div className="flex mt-10">
@@ -51,20 +51,20 @@ const RoadMap: React.FC = () => {
                   }}
                 />
               </div>
-              <div className="w-[1px] lg:w-[2px] h-60 bg-black !mt-2 !ml-3 lg:!ml-[14px]" />
+              <div className="w-[1px] lg:w-[2px] h-60 bg-foreground !mt-2 !ml-3 lg:!ml-[14px]" />
             </div>
 
-            {/* Right side: Content – with text shadow */}
+            {/* Right side: Content */}
             <div className="!ml-10 lg:!ml-24 flex flex-col !-mt-[1.2rem] lg:!-mt-[2rem]">
-              <h2 className="text-5xl lg:text-7xl font-medium text-black leading-none [text-shadow:0px_3px_4px_rgba(0,0,0,0.25)]">
+              <h2 className="text-5xl lg:text-7xl font-medium leading-none">
                 Aura
               </h2>
-              <p className="!mt-2 font-medium text-xl lg:text-2xl text-black !drop-shadow-xl">
+              <p className="!mt-2 font-medium text-xl lg:text-2xl">
                 Personal AI Agent For Operating System
               </p>
               <button
                 onClick={handleExploreAura}
-                className="!mt-8 !px-6 !py-2 bg-black text-white rounded-full hover:bg-gray-800 transition w-fit"
+                className="!mt-8 !px-6 !py-2 bg-foreground text-background rounded-full hover:bg-foreground/85 transition w-fit"
               >
                 Explore Now
               </button>
@@ -87,18 +87,18 @@ const RoadMap: React.FC = () => {
                   }}
                 />
               </div>
-              <div className="w-[1px] lg:w-[2px] h-60 bg-black !mt-2 !ml-3 lg:!ml-[14px]" />
+              <div className="w-[1px] lg:w-[2px] h-60 bg-foreground !mt-2 !ml-3 lg:!ml-[14px]" />
             </div>
 
-            {/* Right side: Content – with text shadow */}
+            {/* Right side: Content */}
             <div className="!ml-10 lg:!ml-24 flex flex-col !-mt-[1.2rem] lg:!-mt-[2rem]">
-              <h2 className="text-5xl lg:text-7xl font-medium text-black/50 leading-none [text-shadow:0px_3px_4px_rgba(0,0,0,0.25)]">
+              <h2 className="text-5xl lg:text-7xl font-medium text-muted-foreground leading-none">
                 A2I Protocol
               </h2>
-              <p className="!mt-2 font-medium text-xl lg:text-2xl text-black/50 !drop-shadow-xl">
+              <p className="!mt-2 font-medium text-xl lg:text-2xl text-muted-foreground">
                 Agent-App Interaction Protocol
               </p>
-              <button className="!mt-8 !px-6 !py-2 bg-black/50 text-white rounded-full transition w-fit">
+              <button className="!mt-8 !px-6 !py-2 bg-muted-foreground text-background rounded-full transition w-fit">
                 Explore
               </button>
             </div>
@@ -120,18 +120,18 @@ const RoadMap: React.FC = () => {
                   }}
                 />
               </div>
-              <div className="w-[1px] lg:w-[2px] h-60 bg-black !mt-2 !ml-3 lg:!ml-[14px]" />
+              <div className="w-[1px] lg:w-[2px] h-60 bg-foreground !mt-2 !ml-3 lg:!ml-[14px]" />
             </div>
 
-            {/* Right side: Content – with text shadow */}
+            {/* Right side: Content */}
             <div className="!ml-10 lg:!ml-24 flex flex-col !-mt-[1.2rem] lg:!-mt-[2rem]">
-              <h2 className="text-5xl lg:text-7xl font-medium text-black/50 leading-none [text-shadow:0px_3px_4px_rgba(0,0,0,0.25)]">
+              <h2 className="text-5xl lg:text-7xl font-medium text-muted-foreground leading-none">
                 OSI-1
               </h2>
-              <p className="!mt-2 font-medium text-xl lg:text-2xl text-black/50 !drop-shadow-xl">
+              <p className="!mt-2 font-medium text-xl lg:text-2xl text-muted-foreground">
                 Operating Super Intelligence — AI-Powered Operating System
               </p>
-              <button className="!mt-8 !px-6 !py-2 bg-black/50 text-white rounded-full transition w-fit">
+              <button className="!mt-8 !px-6 !py-2 bg-muted-foreground text-background rounded-full transition w-fit">
                 Explore
               </button>
             </div>
@@ -155,15 +155,15 @@ const RoadMap: React.FC = () => {
               </div>
             </div>
 
-            {/* Right side: Content – with text shadow */}
+            {/* Right side: Content */}
             <div className="!ml-10 lg:!ml-24 flex flex-col !-mt-[1.2rem] lg:!-mt-[2rem]">
-              <h2 className="text-5xl lg:text-7xl font-medium text-black/50 leading-none [text-shadow:0px_3px_4px_rgba(0,0,0,0.25)]">
+              <h2 className="text-5xl lg:text-7xl font-medium text-muted-foreground leading-none">
                 OSI-1-Powered Hardware
               </h2>
-              <p className="!mt-2 font-medium text-xl lg:text-2xl text-black/50 !drop-shadow-xl">
+              <p className="!mt-2 font-medium text-xl lg:text-2xl text-muted-foreground">
                 Hardware/Wearables Powered by OSI-1
               </p>
-              <button className="!mt-8 !px-6 !py-2 bg-black/50 text-white rounded-full transition w-fit">
+              <button className="!mt-8 !px-6 !py-2 bg-muted-foreground text-background rounded-full transition w-fit">
                 Explore
               </button>
             </div>
