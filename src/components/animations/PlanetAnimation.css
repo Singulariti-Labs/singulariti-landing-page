@@ -368,7 +368,6 @@
 }
 
 :where(.singulariti-home) #problem {
-  --type: 1;
   --size: 1;
   --paper: #0d0d0d;
   --orbit: #c2acff;
@@ -382,14 +381,11 @@
   --tail: #a93679;
 }
 :where(.singulariti-home) #problem-title {
+  padding-inline: var(--gutter);
   display: grid;
   place-items: center;
   min-height: 100dvh;
   text-align: center;
-  font:
-    500 clamp(30px, 6.08vw, 128px)/1.04 "Home DM Sans",
-    sans-serif;
-  letter-spacing: -0.049em;
 }
 :where(.singulariti-home) #problem-title span {
   display: block;
@@ -403,8 +399,9 @@
   padding: 76px 0;
 }
 :where(.singulariti-home) .planet-copy {
-  width: 36%;
-  margin-left: 57%;
+  width: calc(40% - var(--gutter));
+  margin-left: auto;
+  margin-right: var(--gutter);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 55px;
@@ -426,11 +423,6 @@
   display: none;
 }
 :where(.singulariti-home) .planet-copy h3 {
-  font:
-    500 calc(min(5.05vw, 9vh) * var(--type))/1.04 "Home DM Sans",
-    sans-serif;
-  letter-spacing: -0.049em;
-  text-wrap: balance;
   margin: 0;
 }
 :where(.singulariti-home) .planet-copy .diagram {
@@ -445,13 +437,9 @@
   font-size: clamp(13px, min(3.95cqw, 2.25vh), 19px);
 }
 :where(.singulariti-home) .planet-copy p {
-  font:
-    400 clamp(16px, 1.4vw, 23px)/1.48 "Space Grotesk",
-    sans-serif;
   color: var(--faint);
-  letter-spacing: -0.023em;
   margin: 0;
-  max-width: 38ch;
+  max-width: 45ch;
 }
 :where(.singulariti-home) .planet-art {
   position: absolute;
@@ -530,15 +518,12 @@
   }
 }
 @media (max-width: 800px), (max-aspect-ratio: 1/1) {
-  :where(.singulariti-home) #problem-title {
-    font-size: 7.55vw;
-  }
   :where(.singulariti-home) .planet-stage {
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 4vh;
-    padding: 68px 6% 36px;
+    padding: 68px var(--gutter) 36px;
   }
   :where(.singulariti-home) .planet-art {
     position: relative;
@@ -555,17 +540,8 @@
     font-size: clamp(16px, 4.35vw, 26px);
   }
   :where(.singulariti-home) .planet-copy {
-    width: min(100%, 560px);
+    width: 100%;
     margin: 0 auto;
-  }
-  :where(.singulariti-home) .planet-copy h3 {
-    font-size: calc(min(8.9vw, 5.6vh) * var(--type));
-  }
-  :where(.singulariti-home) .planet-copy h3 br {
-    display: none;
-  }
-  :where(.singulariti-home) .planet-copy p {
-    font-size: clamp(16px, 2vh, 20px);
   }
   :where(.singulariti-home) .pinned-planet article {
     align-self: start;
@@ -581,8 +557,5 @@
   :where(.singulariti-home) .planet-art {
     width: 40vw;
     left: 0;
-  }
-  :where(.singulariti-home) .planet-copy h3 {
-    font-size: 4vw;
   }
 }

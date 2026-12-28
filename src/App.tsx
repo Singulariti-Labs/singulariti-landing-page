@@ -67,13 +67,18 @@ function App() {
       const panel = document.querySelector(".crux-art, #footer");
       header.toggleAttribute(
         "data-dark-panel",
-        !!panel && panel.getBoundingClientRect().top <= header.offsetHeight / 2,
+        !!panel && !panel.hasAttribute("hidden") && panel.getBoundingClientRect().top <= header.offsetHeight / 2,
       );
     };
     let frame = 0;
+    let measure = 0;
     function queueContrast() {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(updateContrast);
+      // Measure after the scroll reveal has positioned the Crux panel.
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        measure = requestAnimationFrame(updateContrast);
+      });
     }
     updateContrast();
     window.addEventListener("scroll", queueContrast, { passive: true });
@@ -82,12 +87,13 @@ function App() {
       window.removeEventListener("scroll", queueContrast);
       window.removeEventListener("resize", queueContrast);
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(measure);
       header.removeAttribute("data-dark-panel");
     };
   }, [light, location.pathname]);
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground">
+    <div className={`flex flex-col min-h-screen bg-background text-foreground${isHome ? " home-shell" : ""}`}>
       <header ref={headerRef} className="nav-glass fixed top-0 z-50 w-full">
         <div className="content-container">
           <Navbar light={light} toggleTheme={toggleTheme} />

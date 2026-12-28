@@ -104,7 +104,7 @@ body:has(.singulariti-home) {
 }
 :where(.singulariti-home) #sample {
   position: absolute;
-  left: 4.6%;
+  left: var(--gutter);
   width: 49%;
   top: 50%;
   transform: translateY(-50%);
@@ -144,8 +144,7 @@ body:has(.singulariti-home) {
     content: "";
     position: absolute;
     z-index: -1;
-    left: -3.5cqw;
-    right: -3.5cqw;
+    inset-inline: calc(-1 * var(--gutter));
     top: calc(50% - 28cqh);
     height: 100cqh;
     pointer-events: none;
@@ -160,15 +159,8 @@ body:has(.singulariti-home) {
   }
 
   :where(.singulariti-home) #sample {
-    width: 93%;
+    width: calc(100% - 2 * var(--gutter));
     top: 28%;
-    left: 3.5%;
-    right: auto;
-    text-align: center;
-  }
-  :where(.singulariti-home) #home #sample {
-    text-align: left;
-    padding-inline: 1.2cqw;
   }
   :where(.singulariti-home) #headline {
     font-size: min(6.1cqw, 4.5cqh);
@@ -220,8 +212,9 @@ body:has(.singulariti-home) {
   font-family: "Space Grotesk", sans-serif;
   font-weight: 500;
 }
-:where(.singulariti-home) #crux-overview {
-  margin: auto;
+.nav-glass:has(+ main .crux-immersive):not(:focus-within, :has([aria-expanded="true"])) {
+  opacity: 0;
+  pointer-events: none;
 }
 :where(.singulariti-home) #home:focus,
 :where(.singulariti-home) #vision:focus {
@@ -234,37 +227,32 @@ body:has(.singulariti-home) {
   min-height: 100dvh;
   display: grid;
   align-content: center;
-  padding: clamp(68px, 8vw, 160px) 4.6%;
+  padding: clamp(68px, 8vw, 160px) var(--gutter);
   color: #f3f3f3;
   overflow: visible;
 }
 .singulariti-home[data-theme="light"] .focus-frame {
   color: #111;
 }
+:where(.singulariti-home) :is(#vision-title, #problem-title, .crux-intro p) {
+  font:
+    450 clamp(38px, 5.4vw, 112px)/1.04 "Home DM Sans",
+    sans-serif;
+  letter-spacing: -0.049em;
+}
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  :where(.singulariti-home) :is(#vision-title, #problem-title, .crux-intro p) {
+    font-size: clamp(26px, 7.5vw, 56px);
+  }
+}
 :where(.singulariti-home) #vision h2 {
   width: 100%;
-  max-width: 86vw;
   margin: 0;
-  font:
-    450 6.08vw/1.04 "Home DM Sans",
-    sans-serif;
-  text-indent: 13vw;
-  letter-spacing: -0.049em;
   text-wrap: pretty;
   overflow-wrap: anywhere;
 }
 :where(.singulariti-home) #vision h2 span {
   color: inherit;
-}
-@media (max-width: 720px) {
-  :where(.singulariti-home) .focus-frame {
-    padding-inline: 6%;
-  }
-  :where(.singulariti-home) #vision h2 {
-    font-size: 10.6vw;
-    text-indent: 0;
-    max-width: none;
-  }
 }
 :where(.singulariti-home) #vision {
   --wave: var(--accent);

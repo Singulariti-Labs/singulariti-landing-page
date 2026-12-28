@@ -101,8 +101,22 @@
     animation: aura-apps-scroll linear infinite;
   }
 
-  .aura-apps-marquee:is(:hover, :focus) ul {
+  .aura-apps-marquee:hover ul {
     animation-play-state: paused;
+  }
+
+  /* Keep every link in view as keyboard focus moves across the row. */
+  .aura-apps-marquee:has(:focus-visible) {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .aura-apps-marquee:has(:focus-visible) ul {
+    animation: none;
+  }
+
+  .aura-apps-marquee:has(:focus-visible) ul[aria-hidden="true"] {
+    display: none;
   }
 
   .aura-hero-logo {

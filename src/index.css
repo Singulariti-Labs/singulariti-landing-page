@@ -2,6 +2,23 @@
 @import "tailwindcss";
 @import "./components/AuraTypography.css";
 
+.home-shell {
+  --gutter: 4.6vw;
+}
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .home-shell {
+    --gutter: 6vw;
+  }
+}
+.home-shell .nav-glass > .content-container {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: none;
+}
+.home-shell .nav-glass-menu,
+.home-shell .footer-panel {
+  padding-inline: var(--gutter);
+}
+
 @font-face {
   font-family: "Home DM Sans";
   font-weight: 100 900;

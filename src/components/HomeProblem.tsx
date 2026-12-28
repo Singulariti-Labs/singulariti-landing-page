@@ -28,9 +28,7 @@ const HomeProblem = () => (
       </div>
       <div className="planet-copy">
         <article aria-label="Context">
-          <h3>
-            Trapped in a<br /> window
-          </h3>
+          <h3>Trapped in a window</h3>
           <div
             className="diagram"
             role="group"
@@ -62,10 +60,7 @@ const HomeProblem = () => (
           </p>
         </article>
         <article aria-label="Action">
-          <h3>
-            The cost of
-            <br /> taking action
-          </h3>
+          <h3>The cost of taking action</h3>
           <div
             className="diagram"
             role="group"
@@ -113,10 +108,7 @@ const HomeProblem = () => (
           </p>
         </article>
         <article aria-label="Core">
-          <h3>
-            Isolated on
-            <br /> each device
-          </h3>
+          <h3>Isolated on each device</h3>
           <div
             className="diagram"
             role="group"

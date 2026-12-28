@@ -82,7 +82,7 @@ export function createAura(section: HTMLElement, signal: AbortSignal) {
       const stacked = copy.offsetWidth === width;
       // The master occupies 496 of the 590 SVG units, centered within its frame.
       const radius = (mark.offsetWidth * 248) / 590;
-      const textTop = copy.offsetTop - copy.offsetHeight / 2;
+      const textTop = copy.offsetTop;
       const fits =
         textTop >= (stacked ? mark.offsetTop + radius + 12 : 20) &&
         textTop + copy.offsetHeight < height - 76 &&

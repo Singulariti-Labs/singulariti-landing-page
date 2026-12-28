@@ -1,14 +1,14 @@
 // Add the logo file to public/aura-apps and list it here in display order.
 const apps = [
-  { name: "Higgsfield", file: "higgsfield.png" },
-  { name: "Gmail", file: "gmail.svg" },
-  { name: "Google Docs", file: "google-docs.svg" },
-  { name: "Google Drive", file: "google-drive.svg" },
-  { name: "GitHub", file: "github.svg", invertInDark: true },
-  { name: "Google Calendar", file: "google-calendar.svg" },
-  { name: "Slack", file: "slack.svg" },
-  { name: "Figma", file: "figma.svg" },
-  { name: "Linear", file: "linear.svg", invertInDark: true },
+  { name: "Higgsfield", href: "https://higgsfield.ai/", file: "higgsfield.png" },
+  { name: "Gmail", href: "https://workspace.google.com/products/gmail/", file: "gmail.svg" },
+  { name: "Google Docs", href: "https://workspace.google.com/products/docs/", file: "google-docs.svg" },
+  { name: "Google Drive", href: "https://workspace.google.com/products/drive/", file: "google-drive.svg" },
+  { name: "GitHub", href: "https://github.com/", file: "github.svg", invertInDark: true },
+  { name: "Google Calendar", href: "https://workspace.google.com/products/calendar/", file: "google-calendar.svg" },
+  { name: "Slack", href: "https://slack.com/", file: "slack.svg" },
+  { name: "Figma", href: "https://www.figma.com/", file: "figma.svg" },
+  { name: "Linear", href: "https://linear.app/", file: "linear.svg", invertInDark: true },
 ];
 
 export default function AuraAppsSection() {
@@ -33,7 +33,6 @@ export default function AuraAppsSection() {
         className="aura-apps-marquee"
         role="group"
         aria-label="Connected apps"
-        tabIndex={0}
       >
         {/* Two identical tracks meet at the same point when the loop restarts. */}
         {[0, 1].map((copy) => (
@@ -42,16 +41,28 @@ export default function AuraAppsSection() {
             aria-hidden={copy === 1}
             style={{ animationDuration: `${apps.length * 3.5}s` }}
           >
-            {apps.map(({ name, file, invertInDark }) => (
+            {apps.map(({ name, file, href, invertInDark }) => (
               <li key={file}>
-                <img
-                  src={`/aura-apps/${file}`}
-                  alt={name}
-                  className={invertInDark ? "dark:invert" : undefined}
-                  width="56"
-                  height="56"
-                  draggable={false}
-                />
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener"
+                  tabIndex={copy === 1 ? -1 : undefined}
+                  onFocus={({ currentTarget }) => {
+                    if (currentTarget.matches(":focus-visible")) {
+                      currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
+                    }
+                  }}
+                >
+                  <img
+                    src={`/aura-apps/${file}`}
+                    alt={name}
+                    className={invertInDark ? "dark:invert" : undefined}
+                    width="56"
+                    height="56"
+                    draggable={false}
+                  />
+                </a>
               </li>
             ))}
           </ul>

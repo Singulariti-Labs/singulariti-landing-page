@@ -4,8 +4,7 @@ const HomeVision = () => (
       <canvas id="field" aria-hidden="true"></canvas>
 
       <h2 id="vision-title">
-        Giving everyone their own personal general assistant, just as we have
-        personal phones and computers today.
+        Giving everyone their own personal general assistant.
       </h2>
     </div>
   </section>
